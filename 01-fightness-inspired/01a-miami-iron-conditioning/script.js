@@ -18,32 +18,48 @@ if (header) {
 
 const programData = {
   pt: {
-    meta: "Level: All Levels · Duration: 12 Weeks+",
-    title: "In-Studio Personal Training",
-    desc: "Customized in-person training at our private Wynwood floor designed to build lean muscle, posture, and lasting South Florida stamina.",
+    meta: "All Levels · 60-Min Sessions · From $145/session",
+    title: "1-on-1 Private Performance Training",
+    desc: "Dedicated coach, private rack & turf bay, bi-weekly InBody 570 scans, and restaurant-friendly Miami macro guidelines tailored to your work and travel hours.",
     img: "assets/gym-floor.jpg",
-    pills: ["Strength", "Fat Loss", "Mobility", "Custom Plan"],
+    list: [
+      "Full 60-minute biomechanical & mobility baseline on Day 1",
+      "Custom 4-week progressive strength & hypertrophy blocks",
+      "Direct SMS coach access between sessions",
+    ],
   },
   "1on1": {
-    meta: "Level: Intermediate – Advanced · Duration: 3 – 6 Months",
-    title: "1-on-1 Performance Coaching",
-    desc: "Precision programming focused entirely on your force output, body composition, and executive recovery metrics.",
+    meta: "All Levels · Capped at 3 Clients · $680/month",
+    title: "Semi-Private Performance Pod",
+    desc: "Train alongside two committed Miami peers while following your own individualized barbell, mobility, and conditioning spreadsheet.",
     img: "assets/square-feature.jpg",
-    pills: ["Force Plates", "Periodization", "Accountability", "Recovery"],
+    list: [
+      "12 coached sessions per month (Mon–Sat availability)",
+      "Monthly InBody 570 scan & posture progress review",
+      "Private rack & dedicated equipment station",
+    ],
   },
   online: {
-    meta: "Level: All Levels · Duration: Monthly Hybrid",
-    title: "Hybrid & Travel Coaching",
-    desc: "Train in Wynwood when you're in Miami and follow seamless hotel-gym sessions whenever you fly out of MIA.",
+    meta: "Frequent Flyers · Monthly Hybrid · $350/month",
+    title: "Executive Travel Hybrid",
+    desc: "Train in Wynwood when you're in Miami and run precision 30-minute hotel-gym sessions whenever you fly out of MIA.",
     img: "assets/conditioning.jpg",
-    pills: ["App Logging", "Form Video Review", "Flexible Split", "Macro Targets"],
+    list: [
+      "2 in-studio Wynwood check-in sessions per month",
+      "Custom hotel & home-gym split updated weekly",
+      "Weekly video form review & macro adjustments",
+    ],
   },
   transform: {
-    meta: "Level: Committed · Duration: 90 Days",
-    title: "90-Day Miami Transformation",
-    desc: "A structured, results-driven block engineered to reshape your physique, energy, and daily training habits.",
+    meta: "Committed Block · 12 Weeks · $3,950",
+    title: "90-Day Miami Recomp Sprint",
+    desc: "Our flagship 3-month body recomposition protocol with 36 private floor sessions, nutrition coordination, and milestone re-tests.",
     img: "assets/process-1.jpg",
-    pills: ["4x/Week Floor", "InBody Scans", "Nutrition Blueprint", "Weekly Check-in"],
+    list: [
+      "3x/week private strength & metabolic conditioning",
+      "Bi-weekly InBody scans & circumference tracking",
+      "Post-90-day maintenance blueprint included",
+    ],
   },
 };
 
@@ -52,7 +68,7 @@ const pMeta = document.getElementById("prog-meta");
 const pTitle = document.getElementById("prog-title");
 const pDesc = document.getElementById("prog-desc");
 const pImg = document.getElementById("prog-img");
-const pPills = document.getElementById("prog-pills");
+const pList = document.getElementById("prog-list");
 
 tabs.forEach((tab) => {
   tab.addEventListener("click", () => {
@@ -68,7 +84,7 @@ tabs.forEach((tab) => {
     pTitle.textContent = item.title;
     pDesc.textContent = item.desc;
     pImg.src = item.img;
-    pPills.innerHTML = item.pills.map((p) => `<span>${p}</span>`).join("");
+    pList.innerHTML = item.list.map((li) => `<li>${li}</li>`).join("");
   });
 });
 
@@ -85,7 +101,7 @@ if (form && statusEl) {
     }
     const name = form.elements.full_name.value.trim();
     statusEl.style.color = "#a7f3d0";
-    statusEl.textContent = `Thanks, ${name}! Our Wynwood coaching desk will text you within 2 hours to confirm your slot.`;
+    statusEl.textContent = `Confirmed, ${name}! Our Wynwood coaching desk will reach out within 2 hours to lock in your InBody & consultation slot.`;
     form.reset();
   });
 }

@@ -14,7 +14,7 @@
 body { margin: 0; font-family: "Inter", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
 .skip-link { position: absolute; inset-block-start: -100px; inset-inline-start: 1rem; background: var(--volt); color: var(--text-dark); padding: 0.7rem 1rem; border-radius: 6px; font-weight: 700; z-index: 100; }
 .skip-link:focus { inset-block-start: 1rem; }
-:where(a, button, input):focus-visible { outline: 3px solid var(--volt); outline-offset: 3px; }
+:where(a, button, input, summary):focus-visible { outline: 3px solid var(--volt); outline-offset: 3px; }
 .container { inline-size: min(100% - 2.5rem, 1180px); margin-inline: auto; }
 img { display: block; max-inline-size: 100%; height: auto; }
 
@@ -41,7 +41,10 @@ h1, h2, h3 { font-family: "Space Grotesk", sans-serif; letter-spacing: -0.03em; 
 h1 { font-size: clamp(2.4rem, 5vw, 4.1rem); }
 h2 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); }
 .hero-lead { color: var(--muted); font-size: 1.12rem; max-inline-size: 54ch; margin-block-end: 2rem; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-block-end: 2.25rem; }
+.hero-specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin: 0; padding-block-start: 1.5rem; border-block-start: 1px solid var(--border-dark); }
+.hero-specs dt { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.hero-specs dd { margin: 0.2rem 0 0; font-weight: 700; color: var(--text); }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; min-block-size: 48px; padding: 0.75rem 1.5rem; border-radius: 999px; font-weight: 700; text-decoration: none; border: 1px solid transparent; cursor: pointer; }
 .btn-volt { background: var(--volt); color: var(--text-dark); }
@@ -81,11 +84,17 @@ h2 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); }
 .sched-list li[hidden] { display: none; }
 .sched-list strong { color: var(--text); }
 
-.tier { background: var(--stone-2); border: 1px solid var(--border-light); border-radius: 16px; padding: 2rem; }
+.tier { background: var(--stone-2); border: 1px solid var(--border-light); border-radius: 16px; padding: 2rem; display: flex; flex-direction: column; }
 .tier-featured { background: var(--bg); color: var(--text); border-color: var(--bg); }
 .price { font-family: "Space Grotesk", sans-serif; font-size: 2.25rem; font-weight: 700; margin-block: 0.5rem 1.25rem; }
 .price span { font-size: 1rem; font-weight: 400; opacity: 0.75; }
-.tier ul { padding-inline-start: 1.2rem; margin-block-end: 1.75rem; display: grid; gap: 0.5rem; }
+.tier ul { padding-inline-start: 1.2rem; margin-block-end: 1.75rem; display: grid; gap: 0.5rem; flex-grow: 1; }
+
+.faq-box { margin-block-start: 3rem; }
+.faq-list { display: grid; gap: 0.75rem; margin-block-start: 1rem; }
+details { background: var(--stone-2); border: 1px solid var(--border-light); border-radius: 12px; padding: 1rem 1.25rem; }
+summary { font-weight: 700; cursor: pointer; }
+details p { color: #474d44; margin-block: 0.7rem 0; }
 
 .book-grid { display: grid; gap: 2rem; align-items: start; }
 @media (min-width: 860px) { .book-grid { grid-template-columns: 1fr 1fr; } }
@@ -94,5 +103,7 @@ h2 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); }
 .field label { font-size: 0.9rem; font-weight: 600; }
 .field input { font: inherit; font-size: max(1rem, 1em); min-block-size: 48px; padding: 0.6rem 0.85rem; border-radius: 8px; border: 1px solid var(--border-dark); background: var(--bg); color: var(--text); }
 .status { min-block-size: 1.4rem; margin-block: 0.75rem 0 0; color: var(--volt); font-weight: 600; }
-.site-footer { border-block-start: 1px solid var(--border-dark); padding-block: 2rem; color: var(--muted); font-size: 0.9rem; }
-.footer-flex { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+.site-footer { border-block-start: 1px solid var(--border-dark); padding-block: 3rem; color: var(--muted); font-size: 0.9rem; }
+.footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; }
+.footer-grid strong { display: block; color: var(--text); margin-block-end: 0.4rem; }
+.footer-grid p { margin: 0.2rem 0; }
